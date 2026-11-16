@@ -44,7 +44,8 @@
                 "Designing a frame sampling strategy to handle high-volume 4K video efficiently, extracting mp4 timestamps alongside each reading to produce a time-series dataset at finer resolution than utility billing data.",
                 "Building a dataset quality layer including confidence scoring per reading, gap detection for missing or occluded frames, implausible delta checks (meter readings are monotonically non-decreasing), and boundary ambiguity flags for analog pointer positions near digit transitions."
             ],
-            "companyUrl": "https://atmoscomp.ldeo.columbia.edu"
+            "companyUrl": "https://atmoscomp.ldeo.columbia.edu",
+            "logo": "assets/projects/columbia.jpg"
         },
         {
             "id": "2",
