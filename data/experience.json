@@ -34,6 +34,21 @@
         {
             "id": "1",
             "title": "Graduate Research Assistant",
+            "company": "Commane Atmospheric Chemistry Lab, Lamont-Doherty Earth Observatory, Columbia Climate School",
+            "location": "New York, NY",
+            "startDate": "November 2026",
+            "endDate": "Present",
+            "description": [
+                "Building a computer vision pipeline to extract timestamped gas consumption readings from weeks of continuous webcam footage of natural gas meters, supporting methane emissions research on building-level leakage under Professor Róisín Commane.",
+                "Implementing separate CV strategies for two meter types in the footage: angular regression and pointer localization for analog dial meters (accounting for alternating rotation direction across dials), and digit segmentation with OCR-based recognition for rotary odometer-style counters.",
+                "Designing a frame sampling strategy to handle high-volume 4K video efficiently, extracting mp4 timestamps alongside each reading to produce a time-series dataset at finer resolution than utility billing data.",
+                "Building a dataset quality layer including confidence scoring per reading, gap detection for missing or occluded frames, implausible delta checks (meter readings are monotonically non-decreasing), and boundary ambiguity flags for analog pointer positions near digit transitions."
+            ],
+            "companyUrl": "https://atmoscomp.ldeo.columbia.edu"
+        },
+        {
+            "id": "2",
+            "title": "Graduate Research Assistant",
             "company": "Barnard College - Columbia University",
             "location": "New York, NY",
             "startDate": "January 2026",
@@ -50,7 +65,7 @@
             "logo": "assets/projects/barnard.jpg"
         },
         {
-            "id": "2",
+            "id": "3",
             "title": "Master of Science in Data Science",
             "company": "Columbia University",
             "location": "New York, NY",
@@ -68,7 +83,7 @@
             "logo": "assets/projects/columbia.jpg"
         },
         {
-            "id": "3",
+            "id": "4",
             "title": "Associate Data Engineer – Business Process Analytics",
             "company": "Ecolab",
             "location": "Bangalore, India",
@@ -85,7 +100,7 @@
             "logo": "assets/projects/ecolab.jpg"
         },
         {
-            "id": "4",
+            "id": "5",
             "title": "Associate Data Engineer",
             "company": "Ecolab",
             "location": "Bangalore, India",
@@ -102,7 +117,7 @@
             "logo": "assets/projects/ecolab.jpg"
         },
         {
-            "id": "5",
+            "id": "6",
             "title": "Data Engineering Intern",
             "company": "Ecolab",
             "location": "Bangalore, India",
@@ -116,7 +131,7 @@
             "logo": "assets/projects/ecolab.jpg"
         },
         {
-            "id": "6",
+            "id": "7",
             "title": "Bachelor of Technology in Computer Science",
             "company": "MS Ramaiah University of Applied Sciences",
             "location": "Bangalore, India",
