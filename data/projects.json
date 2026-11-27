@@ -222,6 +222,35 @@
                 "Implemented self-service analytics, eliminating tedious daily manual table iteration and reducing reporting effort."
             ],
             "technologies": ["Python", "Snowflake", "SQL", "ThoughtSpot"]
+        },
+        {
+            "id": "Project-16",
+            "title": "Ghost Trials Autopsy - Multi-Agent Deep Research for Clinical Trials",
+            "type": "Personal",
+            "description": [
+                "Problem: Thousands of industry clinical trials stop early, many never share results, and the reason given to the public registry can differ from what the sponsor tells investors. Checking this means reading ClinicalTrials.gov, SEC EDGAR and PubMed by hand, one trial at a time.",
+                "Architecture decision: Multi-agent deep research pipeline on Gemini (OpenAI Agents SDK + LiteLLM) where a Lead agent decides to clarify, refuse or research, three Researcher agents (registry, SEC 8-K filings, publications) run in parallel in fresh contexts over a 16,473-trial DuckDB snapshot plus live APIs, and a Writer, Citation Checker and Skeptic turn findings into a cited report. A separate text-to-SQL Ledger Analyst answers whole-dataset questions with read-only SQL.",
+                "My role: Owned the publications research lane (PubMed and Europe PMC tools with a live fallback), the Writer agent, report verification, and the Google Cloud setup (Cloud Run, Cloud Build continuous deploy, Vertex AI access, Secret Manager).",
+                "What broke: Early versions counted any Europe PMC mention as a trial's results paper. Spot checks showed those mentions were almost never the actual results (1 of 20), so only formal registry and PubMed links published after the trial started now count, correcting the share of stopped trials with a publication from 81.8% to 21.4%.",
+                "Metric: Found 759 of 2,905 stopped trials that went silent (62,849 participants) and 43 registry vs. 8-K discrepancies; the same model without tools got the central fact wrong on every benchmark case. Citation Checker caught 10/10 planted errors with 0/10 false changes, Lead gate scored 28/30, and 337 tests back the pipeline."
+            ],
+            "technologies": ["Python", "Gemini", "Vertex AI", "OpenAI Agents SDK", "LiteLLM", "Multi-Agent Systems", "Agentic AI", "DuckDB", "Text-to-SQL", "FastAPI", "PubMed API", "Europe PMC", "SEC EDGAR", "ClinicalTrials.gov API", "Google Cloud Run", "Cloud Build", "pytest"],
+            "github": "https://github.com/rishika1099/Ghost-Trials-Autopsy",
+            "liveUrl": "https://ghost-trials-autopsy-895402809785.us-central1.run.app"
+        },
+        {
+            "id": "Project-17",
+            "title": "Layer Lab - Tool-Calling Agent for Winter Outfit Planning",
+            "type": "Personal",
+            "description": [
+                "Problem: Students from warmer climates facing a NYC winter often can't tell whether their clothes are warm enough for the hours they actually spend outside, walking to class, waiting for the bus, then sitting in a heated classroom.",
+                "Architecture decision: Gemini tool-calling agent on FastAPI with 14 tools: hourly Open-Meteo forecasts and National Weather Service alerts feed a physics-based warmth model (ISO 11079 IREQ outdoors, ASHRAE 55 PMV indoors, measured in clo), which drives outfit selection from the user's own closet while respecting laundry, rain, wind, occasion and a shared closet between people.",
+                "My role: Built the style_check and style_score tool, explainable rules for color harmony, shape balance, single bold pattern and occasion fit, which build_outfit calls to rank outfits so suggestions look good together and not just keep you warm.",
+                "Extras: Gemini vision scans garment photos and care labels to build the closet, a virtual try-on generates the outfit on the user's photo, and the agent learns from comfort feedback to nudge future warmth plans.",
+                "Metric: Deployed on Google Cloud Run with continuous deploy; offline pytest suite reproduces ISO 7730 PMV reference values, plus a 14-prompt eval checking the agent calls the right tools in the right order."
+            ],
+            "technologies": ["Python", "Gemini", "Vertex AI", "LiteLLM", "Tool Calling", "Agentic AI", "FastAPI", "Open-Meteo API", "National Weather Service API", "JavaScript", "Google Cloud Run", "pytest"],
+            "github": "https://github.com/rishika1099/Layer-Lab"
         }
     ]
 }
